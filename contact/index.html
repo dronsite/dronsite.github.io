@@ -10,11 +10,11 @@
 </head>
 <body>
     <script>
-        document.querySelectorAll('a').forEach((link) => {
-                link.addEventListener('click', () => {
-                    navigator.vibrate?.(40);
-                });
-            });
+        document.querySelector('.icon').addEventListener('click', () => {
+            if ('vibrate' in navigator) {
+                navigator.vibrate(50); // вибрация 50 мс
+            }
+        });
     </script>
     <div class="container">
         <h1 class="title">связь</h1>
@@ -22,8 +22,7 @@
             Найти меня можно только здесь, так как никаких больше соцсетей у меня нет. Если хотите связаться со мной, то пишите на почту site@dron.ru, и я обязательно прочту ваше письмо.
         </p>
         <div class="image-wrapper">
-            <!-- Убедитесь, что картинка сохранена в папке images/ под именем buddha.jpg -->
-            <img src="https://raw.githubusercontent.com/dronsite/dronsite.github.io/refs/heads/main/images/buddha.jpg" alt="Статуэтка Будды на полке с книгами">
+            <img src="https://raw.githubusercontent.com/dronsite/dronsite.github.io/refs/heads/main/images/buddha.jpg" alt="buddha">
         </div>
             <a href="https://dronsite.github.io/">
         <svg class="icon" version="1.0" xmlns="http://www.w3.org/2000/svg"
