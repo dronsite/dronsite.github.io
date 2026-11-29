@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dron.ru</title>
+    
+    <!-- Подключение шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Instrument Serif для dron.ru и Inter как альтернатива SF Pro для остального текста -->
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #000000;
+            --bg-accent: #F9E5FF;
+            --font-logo: 'Instrument Serif', serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- Анимация появления --- */
+        .reveal {
+            opacity: 0;
+            filter: blur(12px);
+            transform: translateY(15px);
+            transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                        filter 1s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                        transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        /* Задержки для каскадного появления */
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        /* --- Общий контейнер --- */
+        .container {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            z-index: 2;
+        }
+
+        /* --- Задний фон с текстом --- */
+        .bg-text {
+            position: absolute;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            color: var(--bg-accent);
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+            line-height: 0.8;
+            letter-spacing: -0.05em;
+        }
+
+        /* --- Логотип --- */
+        .logo {
+            font-family: var(--font-logo);
+            font-size: 5rem;
+            line-height: 1;
+            z-index: 3;
+            letter-spacing: -0.02em;
+        }
+
+        /* --- Навигация и контент --- */
+        .content-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            width: 100%;
+            margin-top: auto;
+            margin-bottom: 10vh;
+            z-index: 3;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-transform: lowercase;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.6;
+        }
+
+        .about-text {
+            font-size: 1.5rem;
+            line-height: 1.4;
+            max-width: 450px;
+            font-weight: 500;
+        }
+
+        /* =========================================
+           ДЕСКТОПНАЯ ВЕРСИЯ (от 768px)
+           ========================================= */
+        @media (min-width: 768px) {
+            .container {
+                padding: 60px 80px;
+            }
+
+            .logo {
+                font-size: 7rem;
+                position: absolute;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .bg-text {
+                font-size: 28vw;
+                top: 5vh;
+                left: 50%;
+                transform: translateX(-50%);
+                white-space: nowrap;
+            }
+
+            .content-wrapper {
+                flex-direction: row;
+                align-items: flex-end;
+            }
+            
+            .nav-links {
+                margin-bottom: 10px;
+            }
+
+            .about-text {
+                margin-bottom: 10px;
+            }
+        }
+
+        /* =========================================
+           МОБИЛЬНАЯ ВЕРСИЯ (до 767px)
+           ========================================= */
+        @media (max-width: 767px) {
+            .container {
+                padding: 30px 20px;
+                align-items: center;
+                justify-content: flex-start;
+            }
+
+            .logo {
+                font-size: 4rem;
+                text-align: center;
+                margin-bottom: 15vh;
+                margin-top: 10px;
+            }
+
+            /* Адаптация фонового текста под мобильный макет */
+            .bg-text {
+                font-size: 38vw;
+                top: 35%;
+                left: 50%;
+                transform: translate(-50%, -50%) rotate(-5deg); /* Легкий наклон для соответствия макету */
+                line-height: 0.9;
+            }
+
+            .content-wrapper {
+                flex-direction: column;
+                align-items: center;
+                margin-top: 0;
+                margin-bottom: 0;
+                gap: 60px;
+            }
+
+            .nav-links {
+                align-items: center;
+                gap: 15px;
+                position: relative;
+                z-index: 2;
+            }
+
+            .nav-links a {
+                font-size: 1.6rem;
+            }
+
+            .about-text {
+                display: none; /* На мобильном скриншоте текст отсутствует */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Фоновый текст -->
+    <div class="bg-text" id="bgText">дронру</div>
+
+    <div class="container">
+        <!-- Логотип -->
+        <div class="logo reveal delay-1">dron.ru</div>
+
+        <!-- Контентная часть -->
+        <div class="content-wrapper">
+            <!-- Навигация -->
+            <div class="nav-links">
+                <a href="https://dronsite.github.io/whoami" class="reveal delay-1">кто я</a>
+                <a href="https://dronsite.github.io/where" class="reveal delay-2">где я</a>
+                <a href="https://dronsite.github.io/contact" class="reveal delay-3">связь</a>
+            </div>
+
+            <!-- Текст описания -->
+            <div class="about-text reveal delay-3">
+                Иногда делаю прикольные вещи в интернете. Ну и покупаю прикольные домены для этих прикольных вещей.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Проверяем ширину экрана для адаптации фонового текста
+            const bgText = document.getElementById('bgText');
+            
+            const updateBgText = () => {
+                if (window.innerWidth < 768) {
+                    // На мобильных делаем перенос строки для эффекта "др он"
+                    bgText.innerHTML = "др<br>он";
+                } else {
+                    // На десктопе сплошной текст
+                    bgText.innerHTML = "дронру";
+                }
+            };
+
+            // Запускаем при загрузке и при ресайзе
+            updateBgText();
+            window.addEventListener('resize', updateBgText);
+
+            // Запуск анимации появления (блюр) через небольшую задержку
+            // чтобы браузер успел отрисовать начальное состояние
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    const elements = document.querySelectorAll('.reveal');
+                    elements.forEach(el => {
+                        el.classList.add('active');
+                    });
+                }, 50);
+            });
+        });
+    </script>
+</body>
+</html>
