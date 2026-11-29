@@ -261,6 +261,12 @@
                 }
             };
 
+            document.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    navigator.vibrate?.(40);
+                });
+            });
+
             // Запускаем при загрузке и при ресайзе
             updateBgText();
             window.addEventListener('resize', updateBgText);
