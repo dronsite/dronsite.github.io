@@ -9,7 +9,13 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+    <script>
+        document.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    navigator.vibrate?.(40);
+                });
+            });
+    </script>
     <div class="container">
         <h1 class="title">связь</h1>
         <p class="description">
