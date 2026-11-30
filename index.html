@@ -8,7 +8,6 @@
     <!-- Подключение шрифтов -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Instrument Serif для dron.ru и Inter как альтернатива SF Pro для остального текста -->
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="https://raw.githubusercontent.com/dronsite/dronsite.github.io/refs/heads/main/favicon.ico" type="image/x-icon">
 
@@ -36,7 +35,7 @@
             position: relative;
         }
 
-        /* --- Анимация появления --- */
+        /* Анимация появления */
         .reveal {
             opacity: 0;
             filter: blur(12px);
@@ -52,12 +51,12 @@
             transform: translateY(0);
         }
 
-        /* Задержки для каскадного появления */
+        /* Вообще, планировалось каскадное появление, но в процессе тестов я понял, что это полный буллщит */
         .delay-1 { transition-delay: 0.1s; }
         .delay-2 { transition-delay: 0.2s; }
         .delay-3 { transition-delay: 0.3s; }
 
-        /* --- Общий контейнер --- */
+        /* Общий kunteynir */
         .container {
             position: relative;
             width: 100%;
@@ -68,7 +67,7 @@
             z-index: 2;
         }
 
-        /* --- Задний фон с текстом --- */
+        /* дронру */
         .bg-text {
             position: absolute;
             font-family: var(--font-sans);
@@ -81,7 +80,7 @@
             letter-spacing: -0.05em;
         }
 
-        /* --- Логотип --- */
+        /* dron.ru */
         .logo {
             font-family: var(--font-logo);
             font-size: 5rem;
@@ -90,7 +89,6 @@
             letter-spacing: -0.02em;
         }
 
-        /* --- Навигация и контент --- */
         .content-wrapper {
             display: flex;
             justify-content: space-between;
@@ -132,9 +130,7 @@
             font-weight: 500;
         }
 
-        /* =========================================
-           ДЕСКТОПНАЯ ВЕРСИЯ (от 768px)
-           ========================================= */
+        /* ДЕСКТОПНАЯ ВЕРСИЯ (от 768px) */
         @media (min-width: 768px) {
             .container {
                 padding: 60px 80px;
@@ -170,9 +166,7 @@
             }
         }
 
-        /* =========================================
-           МОБИЛЬНАЯ ВЕРСИЯ (до 767px)
-           ========================================= */
+        /* МОБИЛЬНАЯ ВЕРСИЯ (до 767px) */
         @media (max-width: 767px) {
             .container {
                 padding: 30px 20px;
@@ -187,12 +181,12 @@
                 margin-top: 10px;
             }
 
-            /* Адаптация фонового текста под мобильный макет */
+            /* Адаптация фонового текста под мобилки */
             .bg-text {
                 font-size: 38vw;
                 top: 35%;
                 left: 50%;
-                transform: translate(-50%, -50%) rotate(-5deg); /* Легкий наклон для соответствия макету */
+                transform: translate(-50%, -50%) rotate(-5deg);
                 line-height: 0.9;
             }
 
@@ -216,30 +210,28 @@
             }
 
             .about-text {
-                display: none; /* На мобильном скриншоте текст отсутствует */
+                display: none;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- Фоновый текст -->
     <div class="bg-text" id="bgText">дронру</div>
 
     <div class="container">
-        <!-- Логотип -->
         <div class="logo reveal delay-3">dron.ru</div>
 
-        <!-- Контентная часть -->
         <div class="content-wrapper">
-            <!-- Навигация -->
             <div class="nav-links reveal delay-3">
                 <a href="https://dronsite.github.io/about" class="reveal delay-3">кто я</a>
                 <a href="https://dronsite.github.io/where" class="reveal delay-3">где я</a>
                 <a href="https://dronsite.github.io/contact" class="reveal delay-3">связь</a>
+                <!-- Тебе ну прям вот НАСТОЛЬКО интересен исходник? Ладно, вот тебе ещё два пункта менюшки... -->
+                <!-- <a href="https://dronsite.github.io/use" class="reveal delay-3">юзаю</a> -->
+                <!-- <a href="https://dronsite.github.io/termoyader" class="reveal delay-3">???</a> -->
             </div>
 
-            <!-- Текст описания -->
             <div class="about-text reveal delay-3">
                 Иногда делаю прикольные вещи в интернете. Ну и покупаю прикольные домены для этих прикольных вещей.
             </div>
@@ -253,7 +245,7 @@
             
             const updateBgText = () => {
                 if (window.innerWidth < 768) {
-                    // На мобильных делаем перенос строки для эффекта "др он"
+                    // На мобильных делаем перенос строки
                     bgText.innerHTML = "др<br>он";
                 } else {
                     // На десктопе сплошной текст
