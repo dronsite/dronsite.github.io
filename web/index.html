@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Перевод раскладки</title>
+    
+    <!-- Подключение шрифта Instrument Serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink-bg: #F9E5FF;
+            --gray-dark: #888888;
+            --gray-light: #D3D3D3;
+            --border-color: #888888;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* SF Pro используется по умолчанию в системах Apple, 
+               для других систем добавляем sans-serif */
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro", sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #ffffff;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 400;
+            color: #000000;
+            margin-bottom: 60px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            width: 100%;
+            max-width: 900px;
+            transition: all 0.3s ease;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            border-radius: 20px;
+            border: 2px solid var(--border-color);
+            padding: 20px;
+            font-size: 24px;
+            resize: none;
+            outline: none;
+            font-family: inherit;
+            transition: border-color 0.2s ease;
+        }
+
+        textarea::placeholder {
+            color: var(--gray-dark);
+            opacity: 0.7;
+        }
+
+        /* Левое поле (Розовое) */
+        #input-text {
+            background-color: var(--pink-bg);
+            color: #333333;
+        }
+
+        /* Правое поле (Серое) */
+        #output-text {
+            background-color: var(--gray-light);
+            color: #333333;
+        }
+
+        /* Стрелка */
+        .arrow {
+            flex-shrink: 0;
+            width: 60px;
+            height: 20px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .arrow::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background-color: #000000;
+            left: 0;
+        }
+
+        .arrow::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            width: 10px;
+            height: 10px;
+            border-top: 2px solid #000000;
+            border-right: 2px solid #000000;
+            transform: rotate(45deg);
+            top: 4px;
+        }
+
+        /* Адаптация для мобильных устройств */
+        @media (max-width: 768px) {
+            h1 {
+                margin-bottom: 40px;
+            }
+
+            .container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            textarea {
+                height: 160px;
+            }
+
+            /* На мобильном скрываем стрелку, так как поля идут друг под другом */
+            .arrow {
+                display: none; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>raskladka</h1>
+
+    <div class="container">
+        <textarea id="input-text" placeholder="Введите текст..." spellcheck="false"></textarea>
+        
+        <div class="arrow" aria-hidden="true"></div>
+        
+        <textarea id="output-text" placeholder="Результат..." readonly spellcheck="false"></textarea>
+    </div>
+
+    <script>
+        // Карты соответствия клавиш
+        const enToRu = {
+            'q': 'й', 'w': 'ц', 'e': 'у', 'r': 'к', 't': 'е', 'y': 'н', 'u': 'г', 'i': 'ш', 'o': 'щ', 'p': 'з', '[': 'х', ']': 'ъ',
+            'a': 'ф', 's': 'ы', 'd': 'в', 'f': 'а', 'g': 'п', 'h': 'р', 'j': 'о', 'k': 'л', 'l': 'д', ';': 'ж', '\'': 'э',
+            'z': 'я', 'x': 'ч', 'c': 'с', 'v': 'м', 'b': 'и', 'n': 'т', 'm': 'ь', ',': 'б', '.': 'ю', '/': '.', '`': 'ё',
+            'Q': 'Й', 'W': 'Ц', 'E': 'У', 'R': 'К', 'T': 'Е', 'Y': 'Н', 'U': 'Г', 'I': 'Ш', 'O': 'Щ', 'P': 'З', '{': 'Х', '}': 'Ъ',
+            'A': 'Ф', 'S': 'Ы', 'D': 'В', 'F': 'А', 'G': 'П', 'H': 'Р', 'J': 'О', 'K': 'Л', 'L': 'Д', ':': 'Ж', '"': 'Э',
+            'Z': 'Я', 'X': 'Ч', 'C': 'С', 'V': 'М', 'B': 'И', 'N': 'Т', 'M': 'Ь', '<': 'Б', '>': 'Ю', '?': ',', '~': 'Ё',
+            '@': '"', '#': '№', '$': ';', '^': ':', '&': '?'
+        };
+
+        const ruToEn = {};
+        // Автоматически создаем обратную карту
+        for (let key in enToRu) {
+            ruToEn[enToRu[key]] = key;
+        }
+
+        const inputField = document.getElementById('input-text');
+        const outputField = document.getElementById('output-text');
+
+        // Функция определения раскладки и конвертации
+        function convertLayout(text) {
+            if (!text) return '';
+
+            let ruCount = 0;
+            let enCount = 0;
+            let totalLetters = 0;
+
+            // Анализ текста для определения преобладающей раскладки
+            for (let char of text) {
+                // Проверяем русские буквы (кириллица)
+                if (/[а-яА-ЯёЁ]/.test(char)) {
+                    ruCount++;
+                    totalLetters++;
+                } 
+                // Проверяем английские буквы (латиница)
+                else if (/[a-zA-Z]/.test(char)) {
+                    enCount++;
+                    totalLetters++;
+                }
+            }
+
+            // Если нет букв вообще (только цифры или символы), ничего не меняем
+            if (totalLetters === 0) return text;
+
+            // Если русских букв больше или равно, значит пользователь пытался писать по-русски в английской раскладке
+            const isRussianTypedInEnglish = ruCount >= enCount;
+            const targetMap = isRussianTypedInEnglish ? enToRu : ruToEn;
+
+            let result = '';
+            for (let char of text) {
+                // Если символ есть в нашей карте, заменяем его. Иначе оставляем как есть.
+                result += targetMap[char] || char;
+            }
+            return result;
+        }
+
+        // Live-обработчик ввода
+        inputField.addEventListener('input', (e) => {
+            const inputText = e.target.value;
+            outputField.value = convertLayout(inputText);
+        });
+    </script>
+</body>
+</html>
