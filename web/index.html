@@ -165,8 +165,8 @@
             '@': '"', '#': '№', '$': ';', '^': ':', '&': '?'
         };
 
+        // Автоматически создаем обратную карту (рус -> англ)
         const ruToEn = {};
-        // Автоматически создаем обратную карту
         for (let key in enToRu) {
             ruToEn[enToRu[key]] = key;
         }
@@ -174,40 +174,28 @@
         const inputField = document.getElementById('input-text');
         const outputField = document.getElementById('output-text');
 
-        // Функция определения раскладки и конвертации
+        // Функция посимвольной конвертации
         function convertLayout(text) {
             if (!text) return '';
 
-            let ruCount = 0;
-            let enCount = 0;
-            let totalLetters = 0;
-
-            // Анализ текста для определения преобладающей раскладки
+            let result = '';
+            
+            // Проходимся по каждому символу
             for (let char of text) {
-                // Проверяем русские буквы (кириллица)
-                if (/[а-яА-ЯёЁ]/.test(char)) {
-                    ruCount++;
-                    totalLetters++;
+                // Проверяем: если символ есть в английской раскладке (латиница/символы) -> переводим в русскую
+                if (enToRu[char]) {
+                    result += enToRu[char];
                 } 
-                // Проверяем английские буквы (латиница)
-                else if (/[a-zA-Z]/.test(char)) {
-                    enCount++;
-                    totalLetters++;
+                // Если символ есть в русской раскладке (кириллица) -> переводим в английскую
+                else if (ruToEn[char]) {
+                    result += ruToEn[char];
+                } 
+                // Если символа нет ни в одной карте (пробелы, цифры, эмодзи и т.д.) -> оставляем как есть
+                else {
+                    result += char;
                 }
             }
-
-            // Если нет букв вообще (только цифры или символы), ничего не меняем
-            if (totalLetters === 0) return text;
-
-            // Если русских букв больше или равно, значит пользователь пытался писать по-русски в английской раскладке
-            const isRussianTypedInEnglish = ruCount >= enCount;
-            const targetMap = isRussianTypedInEnglish ? enToRu : ruToEn;
-
-            let result = '';
-            for (let char of text) {
-                // Если символ есть в нашей карте, заменяем его. Иначе оставляем как есть.
-                result += targetMap[char] || char;
-            }
+            
             return result;
         }
 
